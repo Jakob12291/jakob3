@@ -1,0 +1,731 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "CV Data System API",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/educations": {
+      "get": {
+        "tags": [
+          "EducationEndpoints"
+        ],
+        "summary": "Get all educations",
+        "description": "Retrieves a list of all education records",
+        "operationId": "GetAllEducations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "EducationEndpoints"
+        ],
+        "summary": "Create a new education record",
+        "description": "Creates a new education record with the provided information",
+        "operationId": "CreateEducation",
+        "requestBody": {
+          "description": "Education information to create. You don't need to include ID.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Education"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/educations/{id}": {
+      "get": {
+        "tags": [
+          "EducationEndpoints"
+        ],
+        "summary": "Get education by ID",
+        "description": "Retrieves a specific education record by its ID",
+        "operationId": "GetEducationById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the education record to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "EducationEndpoints"
+        ],
+        "summary": "Update an education record",
+        "description": "Updates an existing education record with the provided information. Supports partial updates - only fields you include will be updated.",
+        "operationId": "UpdateEducation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the education record to update",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated education information. You only need to include the fields you want to update - omitted fields will remain unchanged.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Education"
+              },
+              "example": {
+                "school": "Updated School Name",
+                "degree": "Updated Degree"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "EducationEndpoints"
+        ],
+        "summary": "Delete an education record",
+        "description": "Deletes an education record with the specified ID",
+        "operationId": "DeleteEducation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the education record to delete",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/github/{username}": {
+      "get": {
+        "tags": [
+          "GitHubEndpoints"
+        ],
+        "summary": "Get GitHub repositories",
+        "description": "Retrieves public repositories for a GitHub user",
+        "operationId": "GetGitHubRepositories",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "GitHub username",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/people": {
+      "get": {
+        "tags": [
+          "PersonEndpoints"
+        ],
+        "summary": "Get all people",
+        "description": "Retrieves a list of all people in the system",
+        "operationId": "GetAllPeople",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "PersonEndpoints"
+        ],
+        "summary": "Create a new person",
+        "description": "Creates a new person with the provided information",
+        "operationId": "CreatePerson",
+        "requestBody": {
+          "description": "Person information to create. You don't need to include IDs or personId fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Person"
+              },
+              "example": {
+                "name": "John Doe",
+                "description": "Software Developer",
+                "email": "john@example.com",
+                "phone": "123-456-7890",
+                "educations": [
+                  {
+                    "school": "University of Technology",
+                    "degree": "Computer Science",
+                    "startDate": "2018-09-01T00:00:00Z",
+                    "endDate": "2022-06-30T00:00:00Z"
+                  }
+                ],
+                "workExperiences": [
+                  {
+                    "jobTitle": "Software Developer",
+                    "company": "Tech Company",
+                    "description": "Developing web applications",
+                    "startDate": "2022-07-01T00:00:00Z",
+                    "endDate": null
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/people/{id}": {
+      "get": {
+        "tags": [
+          "PersonEndpoints"
+        ],
+        "summary": "Get a person by ID",
+        "description": "Retrieves a specific person by their ID",
+        "operationId": "GetPersonById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the person to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "PersonEndpoints"
+        ],
+        "summary": "Update a person",
+        "description": "Updates an existing person with the provided information. Supports partial updates - only fields you include will be updated.",
+        "operationId": "UpdatePerson",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the person to update",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated person information. You only need to include the fields you want to update - omitted fields will remain unchanged.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Person"
+              },
+              "example": {
+                "name": "John Doe",
+                "description": "Senior Software Developer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "PersonEndpoints"
+        ],
+        "summary": "Delete a person",
+        "description": "Deletes a person with the specified ID",
+        "operationId": "DeletePerson",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the person to delete",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-experiences": {
+      "get": {
+        "tags": [
+          "WorkExperienceEndpoints"
+        ],
+        "summary": "Get all work experiences",
+        "description": "Retrieves a list of all work experience records",
+        "operationId": "GetAllWorkExperiences",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "WorkExperienceEndpoints"
+        ],
+        "summary": "Create a new work experience record",
+        "description": "Creates a new work experience record with the provided information",
+        "operationId": "CreateWorkExperience",
+        "requestBody": {
+          "description": "Work experience information to create. You don't need to include ID.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkExperience"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-experiences/{id}": {
+      "get": {
+        "tags": [
+          "WorkExperienceEndpoints"
+        ],
+        "summary": "Get work experience by ID",
+        "description": "Retrieves a specific work experience record by its ID",
+        "operationId": "GetWorkExperienceById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the work experience record to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "WorkExperienceEndpoints"
+        ],
+        "summary": "Update a work experience record",
+        "description": "Updates an existing work experience record with the provided information. Supports partial updates - only fields you include will be updated.",
+        "operationId": "UpdateWorkExperience",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the work experience record to update",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated work experience information. You only need to include the fields you want to update - omitted fields will remain unchanged.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkExperience"
+              },
+              "example": {
+                "jobTitle": "Updated Job Title",
+                "company": "Updated Company"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "WorkExperienceEndpoints"
+        ],
+        "summary": "Delete a work experience record",
+        "description": "Deletes a work experience record with the specified ID",
+        "operationId": "DeleteWorkExperience",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The ID of the work experience record to delete",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Education": {
+        "required": [
+          "degree",
+          "school",
+          "startDate"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique identifier for the education entry (auto-generated)",
+            "format": "int32",
+            "readOnly": true
+          },
+          "school": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "Name of the school or institution"
+          },
+          "degree": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "Degree or certification obtained"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Date when education started",
+            "format": "date-time"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Date when education ended (null if ongoing)",
+            "format": "date-time",
+            "nullable": true
+          },
+          "personId": {
+            "type": "integer",
+            "description": "ID of the person this education belongs to (optional when creating through a person)",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents an education entry in a person's CV"
+      },
+      "Person": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique identifier for the person (auto-generated)",
+            "format": "int32",
+            "readOnly": true
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "Person's full name"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 0,
+            "type": "string",
+            "description": "Brief description or bio",
+            "nullable": true
+          },
+          "email": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "Email address",
+            "format": "email",
+            "nullable": true
+          },
+          "phone": {
+            "maxLength": 20,
+            "minLength": 0,
+            "type": "string",
+            "description": "Phone number",
+            "format": "tel",
+            "nullable": true
+          },
+          "educations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Education"
+            },
+            "description": "List of education entries for this person",
+            "nullable": true
+          },
+          "workExperiences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkExperience"
+            },
+            "description": "List of work experience entries for this person",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a person's personal information"
+      },
+      "Void": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "WorkExperience": {
+        "required": [
+          "company",
+          "jobTitle",
+          "startDate"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique identifier for the work experience entry (auto-generated)",
+            "format": "int32",
+            "readOnly": true
+          },
+          "jobTitle": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "Job title or position"
+          },
+          "company": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "Company or organization name"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 0,
+            "type": "string",
+            "description": "Description of responsibilities and achievements",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Date when employment started",
+            "format": "date-time"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Date when employment ended (null if current job)",
+            "format": "date-time",
+            "nullable": true
+          },
+          "personId": {
+            "type": "integer",
+            "description": "ID of the person this work experience belongs to (optional when creating through a person)",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a work experience entry in a person's CV"
+      }
+    }
+  }
+}
